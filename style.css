@@ -1,0 +1,1703 @@
+/* ============================================================
+   WORKSHOP HARDWARES — Folha de Estilos Principal
+   Design: Dark Industrial / Tech Premium
+   Paleta: Laranja (#ff6b00) sobre Escuro (#0d1117)
+   ============================================================ */
+
+/* ──────────────────────────────────────────
+   1. IMPORTAÇÃO DE FONTES
+   Barlow Condensed: títulos impactantes
+   DM Sans: corpo de texto limpo e legível
+   ────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ──────────────────────────────────────────
+   2. VARIÁVEIS GLOBAIS (Design Tokens)
+   Altere aqui para mudar o tema inteiro
+   ────────────────────────────────────────── */
+:root {
+    /* Cores primárias */
+    --orange:        #ff6b00;
+    --orange-dim:    #cc5500;
+    --orange-glow:   rgba(255, 107, 0, 0.18);
+
+    /* Fundo escuro em camadas */
+    --bg-base:       #0d1117;
+    --bg-card:       #161b22;
+    --bg-elevated:   #1c2230;
+    --bg-border:     #2a3140;
+
+    /* Texto */
+    --text-primary:  #e6edf3;
+    --text-muted:    #8b949e;
+    --text-dim:      #4a5568;
+
+    /* Feedback */
+    --success:       #3fb950;
+    --danger:        #f85149;
+
+    /* Sombras */
+    --shadow-sm:     0 1px 3px rgba(0,0,0,0.4);
+    --shadow-md:     0 4px 16px rgba(0,0,0,0.5);
+    --shadow-lg:     0 12px 40px rgba(0,0,0,0.6);
+    --shadow-orange: 0 0 24px rgba(255,107,0,0.3);
+
+    /* Bordas */
+    --radius-sm:     6px;
+    --radius-md:     10px;
+    --radius-lg:     16px;
+    --radius-xl:     24px;
+
+    /* Tipografia */
+    --font-display:  'Barlow Condensed', sans-serif;
+    --font-body:     'DM Sans', sans-serif;
+
+    /* Transições */
+    --ease:          cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition:    0.25s var(--ease);
+}
+
+/* ──────────────────────────────────────────
+   3. RESET E BASE
+   Zera margens padrão e define comportamento
+   uniforme para todos os elementos
+   ────────────────────────────────────────── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-base);
+    /* Textura sutil de ruído para profundidade */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+img { display: block; max-width: 100%; }
+a   { text-decoration: none; color: inherit; }
+ul  { list-style: none; }
+button { font-family: var(--font-body); cursor: pointer; }
+
+/* ──────────────────────────────────────────
+   4. LAYOUT GERAL — Container centralizado
+   ────────────────────────────────────────── */
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ──────────────────────────────────────────
+   5. CABEÇALHO / NAVBAR
+   Fixo no topo com efeito de vidro fosco (glassmorphism)
+   A borda inferior laranja reforça a identidade da marca
+   ────────────────────────────────────────── */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--bg-border);
+    box-shadow: 0 2px 24px rgba(0,0,0,0.5);
+}
+
+/* Linha laranja decorativa no topo do header */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+}
+
+.navbar {
+    padding: 0.85rem 0;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* ── Logo ── */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.logo img {
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+    /* Fundo branco para isolar logo escura */
+    background: #fff;
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    transition: transform var(--transition);
+}
+
+.logo:hover img {
+    transform: scale(1.04);
+}
+
+/* ── Botão hambúrguer (mobile) ── */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    padding: 0.45rem 0.65rem;
+    transition: border-color var(--transition), color var(--transition);
+}
+
+.mobile-menu-toggle:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+/* ── Menu de navegação ── */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-menu > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    transition: color var(--transition), background var(--transition);
+    position: relative;
+}
+
+.nav-menu > li > a:hover,
+.nav-menu > li > a.active {
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+}
+
+/* Indicador ativo embaixo do link */
+.nav-menu > li > a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%; right: 50%;
+    height: 2px;
+    background: var(--orange);
+    border-radius: 2px;
+    animation: expandUnderline 0.3s var(--ease) forwards;
+}
+
+@keyframes expandUnderline {
+    to { left: 12px; right: 12px; }
+}
+
+/* ── Ícone do carrinho com contador ── */
+.cart-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--bg-border);
+    color: var(--text-muted);
+    transition: all var(--transition);
+}
+
+.cart-link:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    box-shadow: var(--shadow-orange);
+}
+
+.cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: var(--orange);
+    color: #fff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    border: 2px solid var(--bg-base);
+}
+
+/* ──────────────────────────────────────────
+   6. HERO — Seção principal da homepage
+   Imagem em tela cheia com overlay escuro
+   e texto ancorado na base (design editorial)
+   ────────────────────────────────────────── */
+.hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+/* Imagem de fundo do hero */
+.hero__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    /* Zoom sutil na entrada da página */
+    animation: heroZoom 8s var(--ease) forwards;
+}
+
+@keyframes heroZoom {
+    from { transform: scale(1.06); }
+    to   { transform: scale(1.0); }
+}
+
+/* Gradiente sobre a imagem para legibilidade */
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(13, 17, 23, 0.97) 0%,
+        rgba(13, 17, 23, 0.5)  50%,
+        rgba(13, 17, 23, 0.1)  100%
+    );
+}
+
+/* Linha decorativa laranja na lateral esquerda */
+.hero__overlay::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 15%; bottom: 15%;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent, var(--orange), transparent);
+}
+
+/* Conteúdo textual do hero */
+.hero__content {
+    position: relative;
+    z-index: 2;
+    padding: 4rem 3rem;
+    max-width: 800px;
+    /* Entrada animada de baixo para cima */
+    animation: fadeUp 0.9s 0.3s var(--ease) both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Tag de categoria acima do título */
+.hero__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    background: var(--orange-glow);
+    border: 1px solid rgba(255,107,0,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+}
+
+.hero__content h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 1.25rem;
+}
+
+/* Destaque laranja em parte do título */
+.hero__content h1 span {
+    color: var(--orange);
+}
+
+.hero__content p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+}
+
+/* ── Botões do Hero ── */
+.hero__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Botão principal laranja sólido */
+.btn-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 2.2rem;
+    background: var(--orange);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: var(--radius-md);
+    border: none;
+    transition: all var(--transition);
+    box-shadow: 0 4px 20px rgba(255,107,0,0.35);
+}
+
+.btn-main:hover {
+    background: var(--orange-dim);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,107,0,0.5);
+}
+
+/* Botão secundário com borda */
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 2.2rem;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--bg-border);
+    transition: all var(--transition);
+}
+
+.btn-ghost:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    background: var(--orange-glow);
+}
+
+/* ──────────────────────────────────────────
+   7. BOTÕES GLOBAIS (reutilizáveis)
+   ────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.6rem;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(255,107,0,0.3);
+}
+
+.btn-primary:hover {
+    background: var(--orange-dim);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,107,0,0.45);
+}
+
+.btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--bg-border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.btn-sm   { padding: 0.45rem 1rem; font-size: 0.82rem; }
+.btn-block { display: flex; width: 100%; margin-bottom: 0.75rem; }
+
+/* ──────────────────────────────────────────
+   8. SEÇÃO DE FEATURES (Diferenciais)
+   Ícones com fundo escuro e borda laranja ao hover
+   ────────────────────────────────────────── */
+.features {
+    padding: 5rem 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--bg-border);
+    border-bottom: 1px solid var(--bg-border);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px; /* Separador visual entre cards */
+    background: var(--bg-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 2.5rem 2rem;
+    background: var(--bg-card);
+    transition: background var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow laranja aparece ao hover */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+}
+
+.feature-card:hover { background: var(--bg-elevated); }
+.feature-card:hover::before { transform: scaleX(1); }
+
+/* Ícone dentro de quadrado laranja fosco */
+.feature-card .icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: var(--orange-glow);
+    border: 1px solid rgba(255,107,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--orange);
+    flex-shrink: 0;
+}
+
+.feature-card i { font-size: 1.3rem; color: var(--orange); }
+
+.feature-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.feature-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ──────────────────────────────────────────
+   9. SEÇÃO DE PRODUTOS (Grid)
+   Cards com imagem, info e botão de compra
+   ────────────────────────────────────────── */
+.products-preview {
+    padding: 6rem 0;
+}
+
+/* Cabeçalho de seção reutilizável */
+.section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    gap: 1rem;
+}
+
+.section-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    position: relative;
+}
+
+/* Linha laranja abaixo do título da seção */
+.section-header h2::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.5rem;
+}
+
+.section-header a {
+    font-size: 0.875rem;
+    color: var(--orange);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: opacity var(--transition);
+}
+
+.section-header a:hover { opacity: 0.75; }
+
+/* Grade de produtos responsiva */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+/* ── Card de Produto ── */
+.product-card {
+    background: var(--bg-card);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(255,107,0,0.3);
+}
+
+/* Imagem do produto */
+.product-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: var(--bg-elevated);
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s var(--ease);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+/* Badge de categoria sobre a imagem */
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+}
+
+/* Informações do produto */
+.product-info {
+    padding: 1.4rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.product-description {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    flex: 1;
+}
+
+/* Rodapé do card: preço + botão */
+.product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bg-border);
+    margin-top: auto;
+}
+
+.product-price {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: -0.01em;
+}
+
+.text-center { text-align: center; }
+
+/* ──────────────────────────────────────────
+   10. SEÇÃO CTA (Chamada para ação)
+   Fundo escuro com borda laranja destacada
+   ────────────────────────────────────────── */
+.cta-section {
+    padding: 6rem 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--bg-border);
+    border-bottom: 1px solid var(--bg-border);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Círculos decorativos de fundo */
+.cta-section::before,
+.cta-section::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: var(--orange-glow);
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.cta-section::before { width: 400px; height: 400px; top: -100px; right: -100px; }
+.cta-section::after  { width: 300px; height: 300px; bottom: -100px; left: -50px; }
+
+.cta-content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.cta-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.cta-content p {
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+}
+
+/* ──────────────────────────────────────────
+   11. RODAPÉ (Footer)
+   Escuro, dividido em 4 colunas
+   ────────────────────────────────────────── */
+footer {
+    background: #080c12;
+    color: var(--text-primary);
+    padding: 4rem 0 0;
+    border-top: 1px solid var(--bg-border);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+}
+
+.footer-section h3 {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--orange);
+    margin-bottom: 1.25rem;
+}
+
+.footer-section p,
+.footer-section ul li {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+.footer-section ul li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.footer-section ul li i { color: var(--orange); font-size: 0.8rem; }
+
+.footer-section ul li a {
+    color: var(--text-muted);
+    transition: color var(--transition);
+}
+
+.footer-section ul li a:hover { color: var(--text-primary); }
+
+/* Links sociais como ícones circulares */
+.social-links {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: all var(--transition);
+}
+
+.social-links a:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Logo no rodapé: inverte para branco */
+.footer-logo {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    background: #fff;
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+}
+
+/* Linha de copyright */
+.footer-bottom {
+    text-align: center;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--bg-border);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+/* ──────────────────────────────────────────
+   12. PAGE HEADER (Cabeçalho interno de páginas)
+   Usado em Produtos, Carrinho, Contato, Sobre
+   ────────────────────────────────────────── */
+.page-header {
+    padding: 4rem 0 3rem;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--bg-border);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Padrão de grade decorativo */
+.page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--bg-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-border) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.4;
+}
+
+.page-header .container {
+    position: relative;
+    z-index: 1;
+}
+
+.page-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.page-header h1 span { color: var(--orange); }
+
+.page-header p {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+/* Breadcrumb dentro do page-header */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+}
+
+.breadcrumb a { color: var(--orange); }
+.breadcrumb i { font-size: 0.6rem; }
+
+/* ──────────────────────────────────────────
+   13. PÁGINA DE PRODUTOS — Filtros
+   Barra de filtro horizontal acima do grid
+   ────────────────────────────────────────── */
+.products-section { padding: 3rem 0 5rem; }
+
+.filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-lg);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filters-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.filter-group label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* Select estilizado */
+.filter-group select {
+    background: var(--bg-elevated);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-family: var(--font-body);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    /* Seta customizada */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b949e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    transition: border-color var(--transition);
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+.no-products {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 4rem 0;
+    font-size: 1.1rem;
+    grid-column: 1/-1;
+}
+
+/* ──────────────────────────────────────────
+   14. PÁGINA DE CONTATO
+   Grid de 2 colunas: info + formulário
+   ────────────────────────────────────────── */
+.contact-section { padding: 4rem 0 6rem; }
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+/* Coluna de informações de contato */
+.contact-info h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.contact-info > p {
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+}
+
+/* Cada item de contato (endereço, tel, email, horário) */
+.contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+    transition: border-color var(--transition);
+}
+
+.contact-item:hover { border-color: rgba(255,107,0,0.3); }
+
+/* Ícone circular laranja */
+.contact-item > i {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: var(--orange-glow);
+    border: 1px solid rgba(255,107,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--orange);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.contact-item h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 0.25rem;
+}
+
+.contact-item p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* ── Formulário de Contato ── */
+.contact-form-wrapper {
+    background: var(--bg-card);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+}
+
+.contact-form-wrapper h2 {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 1.75rem;
+}
+
+/* Grupos de campo do formulário */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Inputs, selects e textareas */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-dim);
+}
+
+.form-group select {
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b949e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2.5rem;
+}
+
+.form-group select option { background: var(--bg-elevated); }
+
+/* Foco laranja nos inputs */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px var(--orange-glow);
+}
+
+.form-group textarea { resize: vertical; min-height: 130px; }
+
+/* Mensagem de sucesso/erro pós-envio */
+.form-message {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 1rem;
+    display: none;
+}
+
+.form-message.success {
+    background: rgba(63, 185, 80, 0.12);
+    border: 1px solid rgba(63, 185, 80, 0.35);
+    color: var(--success);
+}
+
+.form-message.error {
+    background: rgba(248, 81, 73, 0.12);
+    border: 1px solid rgba(248, 81, 73, 0.35);
+    color: var(--danger);
+}
+
+/* ──────────────────────────────────────────
+   15. PÁGINA DO CARRINHO
+   Dois painéis: lista de itens + resumo
+   ────────────────────────────────────────── */
+.cart-section { padding: 3rem 0 6rem; min-height: 60vh; }
+
+/* Estado vazio do carrinho */
+.empty-cart {
+    text-align: center;
+    padding: 5rem 2rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.empty-cart .empty-icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--bg-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.empty-cart i { font-size: 2.5rem; color: var(--text-dim); }
+.empty-cart h2 { font-family: var(--font-display); font-size: 1.8rem; text-transform: uppercase; color: var(--text-primary); }
+.empty-cart p  { color: var(--text-muted); }
+
+/* Layout de 2 colunas do carrinho */
+.cart-content {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+    align-items: start;
+}
+
+.cart-items h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+/* ── Item individual no carrinho ── */
+.cart-item {
+    display: grid;
+    grid-template-columns: 90px 1fr auto auto auto;
+    gap: 1rem;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--bg-border);
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 1rem;
+    transition: border-color var(--transition);
+}
+
+.cart-item:hover { border-color: rgba(255,107,0,0.2); }
+
+.cart-item img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+}
+
+.cart-item-info h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.cart-item-price {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* Controles de quantidade */
+.cart-item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-elevated);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    transition: all var(--transition);
+    font-size: 0.75rem;
+}
+
+.qty-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.qty-input {
+    width: 52px;
+    text-align: center;
+    padding: 0.35rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+}
+
+.qty-input:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+/* Total do item */
+.cart-item-total {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--orange);
+    min-width: 90px;
+    text-align: right;
+}
+
+/* Botão remover item */
+.remove-btn {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-dim);
+    padding: 0.4rem;
+    font-size: 0.9rem;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+.remove-btn:hover {
+    color: var(--danger);
+    border-color: rgba(248,81,73,0.3);
+    background: rgba(248,81,73,0.08);
+}
+
+/* ── Painel de Resumo do Pedido ── */
+.cart-summary {
+    background: var(--bg-card);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    position: sticky;
+    top: 88px; /* Abaixo do header fixo */
+}
+
+.cart-summary h2 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--bg-border);
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+}
+
+.summary-divider {
+    height: 1px;
+    background: var(--bg-border);
+    margin: 1.25rem 0;
+}
+
+/* Linha do total em destaque */
+.summary-total {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.summary-total span:last-child { color: var(--orange); }
+
+/* ──────────────────────────────────────────
+   16. PÁGINA SOBRE
+   Seções: história, valores, stats, equipe
+   ────────────────────────────────────────── */
+
+/* Seção história */
+.about-section { padding: 5rem 0; }
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.about-text h2 span { color: var(--orange); }
+
+.about-text p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.about-image {
+    text-align: center;
+    color: var(--orange);
+    opacity: 0.7;
+}
+
+/* Seção valores */
+.values-section {
+    padding: 5rem 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--bg-border);
+    border-bottom: 1px solid var(--bg-border);
+}
+
+.values-section h2 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+/* Card de valor */
+.value-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.value-card:hover {
+    border-color: rgba(255,107,0,0.3);
+    transform: translateY(-4px);
+}
+
+.value-card i {
+    font-size: 2rem;
+    color: var(--orange);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.value-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.value-card p { font-size: 0.875rem; color: var(--text-muted); }
+
+/* Seção de estatísticas */
+.stats-section {
+    padding: 5rem 0;
+    background: var(--orange);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Padrão decorativo no fundo das stats */
+.stats-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.04) 0px,
+        rgba(255,255,255,0.04) 1px,
+        transparent 1px,
+        transparent 50px
+    );
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1.5rem;
+    border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-item i {
+    font-size: 2rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.stat-item h3 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.25rem;
+}
+
+.stat-item p { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+
+/* Seção equipe */
+.team-section { padding: 5rem 0; }
+
+.team-section h2 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.team-intro {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* Card de membro da equipe */
+.team-card {
+    background: var(--bg-card);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.team-card:hover {
+    border-color: rgba(255,107,0,0.3);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Avatar circular com borda laranja */
+.team-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid var(--orange);
+    overflow: hidden;
+    margin: 0 auto 1.25rem;
+    background: var(--bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.team-avatar i { font-size: 2.5rem; color: var(--text-dim); }
+
+.team-card h3 {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+}
+
+.team-role {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+}
+
+.team-card > p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* ──────────────────────────────────────────
+   17. NOTIFICAÇÃO DE CARRINHO
+   Toast que desliza da direita
+   ────────────────────────────────────────── */
+.notification {
+    position: fixed;
+    top: 88px;
+    right: -320px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--success);
+    color: var(--success);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 2000;
+    transition: right 0.35s var(--ease);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.notification::before {
+    content: '✓';
+    font-weight: 700;
+}
+
+.notification.show { right: 20px; }
+
+/* ──────────────────────────────────────────
+   18. RESPONSIVIDADE — Tablets (≤ 1024px)
+   ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .feature-grid    { grid-template-columns: repeat(2, 1fr); }
+    .values-grid     { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid      { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid     { grid-template-columns: repeat(2, 1fr); }
+    .about-content   { grid-template-columns: 1fr; gap: 2rem; }
+    .about-image     { display: none; }
+    .cart-content    { grid-template-columns: 1fr 320px; }
+}
+
+/* ──────────────────────────────────────────
+   19. RESPONSIVIDADE — Mobile (≤ 768px)
+   ────────────────────────────────────────── */
+@media (max-width: 768px) {
+    /* Menu mobile oculto por padrão */
+    .mobile-menu-toggle { display: flex; }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-card);
+        border-top: 1px solid var(--bg-border);
+        flex-direction: column;
+        padding: 0.5rem 0;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s var(--ease);
+    }
+
+    .nav-menu.active { max-height: 400px; }
+
+    .nav-menu > li > a {
+        display: block;
+        padding: 0.85rem 1.5rem;
+        border-radius: 0;
+    }
+
+    .nav-menu > li > a.active::after { display: none; }
+
+    /* Hero menor no mobile */
+    .hero { min-height: 65vh; }
+    .hero__content { padding: 2.5rem 1.5rem; }
+    .hero__actions { flex-direction: column; }
+    .btn-main, .btn-ghost { width: 100%; justify-content: center; }
+
+    /* Grids viram 1 coluna */
+    .feature-grid    { grid-template-columns: 1fr; background: transparent; gap: 1rem; }
+    .products-grid   { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    .values-grid     { grid-template-columns: 1fr; }
+    .stats-grid      { grid-template-columns: repeat(2, 1fr); }
+    .team-grid       { grid-template-columns: 1fr; }
+    .footer-grid     { grid-template-columns: 1fr; }
+    .contact-grid    { grid-template-columns: 1fr; }
+
+    /* Carrinho no mobile: itens empilhados */
+    .cart-content {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        grid-template-columns: 72px 1fr;
+        grid-template-rows: auto auto auto;
+    }
+
+    .cart-item-quantity,
+    .cart-item-total,
+    .remove-btn {
+        grid-column: 1 / -1;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .section-header { flex-direction: column; align-items: flex-start; }
+
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .stat-item:last-child { border-bottom: none; }
+}
+
+/* ──────────────────────────────────────────
+   20. RESPONSIVIDADE — Pequenos (≤ 480px)
+   ────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .products-grid   { grid-template-columns: 1fr; }
+    .stats-grid      { grid-template-columns: 1fr; }
+    .filters         { flex-direction: column; }
+    .filter-group    { width: 100%; }
+    .filter-group select { width: 100%; }
+}

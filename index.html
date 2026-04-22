@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Hardwares — Sua Loja de Componentes</title>
+    <link rel="icon" href="Imagens/Copilot_20260409_101904.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Ícones Font Awesome para ícones de interface -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ════════════════════════════════════════
+         CABEÇALHO / NAVBAR
+         Fixo no topo, fundo com glassmorphism.
+         Contém: logo, menu de navegação, ícone do carrinho.
+         ════════════════════════════════════════ -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+
+                <!-- Logo da loja (leva para a página inicial) -->
+                <a href="index.html" class="logo">
+                    <img src="Imagens/Copilot_20260409_101904.png" alt="Workshop Hardwares">
+                </a>
+
+                <!-- Botão hambúrguer: visível apenas no mobile -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Menu de navegação principal -->
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="active">Início</a></li>
+                    <li><a href="produtos.html">Produtos</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <!-- Ícone do carrinho com contador de itens -->
+                    <li>
+                        <a href="carrinho.html" class="cart-link" aria-label="Carrinho de compras">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- ════════════════════════════════════════
+         SEÇÃO HERO
+         Banner principal com imagem de fundo,
+         overlay escuro e texto sobre a marca.
+         ════════════════════════════════════════ -->
+    <section class="hero">
+
+        <!-- Imagem de fundo com efeito de zoom suave -->
+        <img class="hero__img" src="Imagens/Copilot_20260409_101904.png" alt="">
+
+        <!-- Overlay de gradiente para garantir legibilidade do texto -->
+        <div class="hero__overlay"></div>
+
+        <!-- Conteúdo textual centralizado na base -->
+        <div class="hero__content">
+            <span class="hero__tag"><i class="fas fa-microchip"></i> Componentes &amp; Hardware</span>
+            <h1>Bem-vindo à<br><span>Workshop</span> Hardwares</h1>
+            <p>Os melhores componentes para montar, otimizar e evoluir seu setup. Qualidade, garantia e entrega rápida em toda Minas Gerais.</p>
+            <!-- Botões de chamada para ação -->
+            <div class="hero__actions">
+                <a href="produtos.html" class="btn-main">
+                    <i class="fas fa-bolt"></i> Ver Produtos
+                </a>
+                <a href="sobre.html" class="btn-ghost">Conheça a Loja</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ════════════════════════════════════════
+         SEÇÃO DE DIFERENCIAIS (Features)
+         Quatro cards destacando as vantagens
+         de comprar na Workshop Hardwares.
+         ════════════════════════════════════════ -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-grid">
+
+                <!-- Card: Entrega Rápida -->
+                <div class="feature-card">
+                    <div class="icon-wrap"><i class="fas fa-shipping-fast"></i></div>
+                    <h3>Entrega Rápida</h3>
+                    <p>Receba seus produtos em até 48 horas úteis em todo o Brasil.</p>
+                </div>
+
+                <!-- Card: Compra Segura -->
+                <div class="feature-card">
+                    <div class="icon-wrap"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Compra Segura</h3>
+                    <p>Proteção total em todas as transações com criptografia SSL.</p>
+                </div>
+
+                <!-- Card: Suporte 24/7 -->
+                <div class="feature-card">
+                    <div class="icon-wrap"><i class="fas fa-headset"></i></div>
+                    <h3>Suporte 24/7</h3>
+                    <p>Nossa equipe técnica está sempre disponível para ajudar você.</p>
+                </div>
+
+                <!-- Card: Garantia Estendida -->
+                <div class="feature-card">
+                    <div class="icon-wrap"><i class="fas fa-undo"></i></div>
+                    <h3>Garantia Estendida</h3>
+                    <p>Produtos com garantia de fábrica de até 3 anos.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         SEÇÃO DE PRODUTOS EM DESTAQUE
+         Exibe os primeiros 4 produtos do catálogo.
+         Os cards são gerados dinamicamente pelo JS.
+         ════════════════════════════════════════ -->
+    <section class="products-preview">
+        <div class="container">
+
+            <!-- Cabeçalho da seção com link para ver todos -->
+            <div class="section-header">
+                <h2>Produtos em Destaque</h2>
+                <a href="produtos.html"><i class="fas fa-arrow-right"></i> Ver todos</a>
+            </div>
+
+            <!-- Container preenchido pelo main.js via displayFeaturedProducts() -->
+            <div class="products-grid" id="featuredProducts"></div>
+
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         SEÇÃO CTA (Chamada para Ação)
+         Faixa escura com frase de impacto e botão.
+         ════════════════════════════════════════ -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Monte seu PC dos Sonhos</h2>
+                <p>Temos tudo que você precisa para criar a máquina perfeita.</p>
+                <a href="produtos.html" class="btn-main">
+                    <i class="fas fa-rocket"></i> Começar Agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         RODAPÉ (Footer)
+         Quatro colunas: marca, links, contato, redes.
+         ════════════════════════════════════════ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <!-- Coluna 1: Identidade da marca -->
+                <div class="footer-section">
+                    <img src="Imagens/Copilot_20260409_101904.png" alt="Workshop Hardwares" class="footer-logo">
+                    <p>Sua loja de confiança para componentes de hardware de qualidade. Servindo Minas Gerais desde 2026.</p>
+                </div>
+
+                <!-- Coluna 2: Links de navegação rápida -->
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="produtos.html">Produtos</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Informações de contato -->
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contato@workshophardwares.com</li>
+                        <li><i class="fas fa-phone"></i> (38) 1234-5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Minas Gerais, MG</li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Links para redes sociais -->
+                <div class="footer-section">
+                    <h3>Redes Sociais</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Linha de copyright -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Workshop Hardwares. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ════════════════════════════════════════
+         SCRIPTS JAVASCRIPT
+         Ordem de carregamento importante:
+         1. products.js — define o catálogo de produtos
+         2. cart.js     — gerencia o carrinho (localStorage)
+         3. main.js     — interações gerais (menu, hero)
+         ════════════════════════════════════════ -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
